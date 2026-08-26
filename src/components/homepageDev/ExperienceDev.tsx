@@ -5,7 +5,7 @@ const experience = [
     company: 'Ergo',
     link: 'https://joinergo.com/',
     stacks: ['typescript', 'python', 'node', 'agentic infra'],
-    desc: 'Built our own internal agent framework to solve the shortcomings of current agent frameworks. Built email drafting with agents from the ground up to sound more like users in tone in every context or situation. '
+    desc: 'Building the agent harness and product systems behind Ergo. Owned a major part of the product and built internal evals for agents. Deployed the product with customers and made sure they were successful during POCs. '
   },
   {
     date: 'May, 2025 - Dec, 2025',
