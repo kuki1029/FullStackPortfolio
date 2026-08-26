@@ -3,7 +3,7 @@ const experience = [
     date: 'Jan, 2026 - Present',
     role: 'Member of Technical Staff',
     company: 'Ergo',
-    link: 'https://www.ergo.chat/',
+    link: 'https://joinergo.com/',
     stacks: ['typescript', 'python', 'node', 'agentic infra'],
     desc: 'Built our own internal agent framework to solve the shortcomings of current agent frameworks. Built email drafting with agents from the ground up to sound more like users in tone in every context or situation. '
   },
