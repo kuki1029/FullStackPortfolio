@@ -101,7 +101,7 @@ export const CommitGrid = ({ data }: Props) => {
       <div
         className="pb-2"
         role="img"
-        aria-label={`GitHub contribution activity: ${data.totalContributions.toLocaleString()} contributions in the last year. Daily totals are available in the table below.`}
+        aria-label={`GitHub contribution activity: ${data.totalContributions.toLocaleString()} contributions in the last year.`}
       >
         <div aria-hidden="true">
           {/* Month labels */}
@@ -197,37 +197,29 @@ export const CommitGrid = ({ data }: Props) => {
         </div>
       </div>
 
-      <details className="mt-4 font-geistmono text-xs text-[#D0D0D0]">
-        <summary className="cursor-pointer">View daily contributions</summary>
-        <div
-          className="mt-3 max-h-64 overflow-auto"
-          tabIndex={0}
-          role="region"
-          aria-label="Daily contribution totals"
-        >
-          <table className="w-full text-left">
-            <caption className="sr-only">
-              Daily GitHub contributions in the last year
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Date</th>
-                <th scope="col">Contributions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.weeks
-                .flatMap((week) => week.days)
-                .map((day) => (
-                  <tr key={day.date}>
-                    <td>{formatDate(day.date)}</td>
-                    <td>{day.count}</td>
-                  </tr>
-                ))}
-            </tbody>
-          </table>
-        </div>
-      </details>
+      <div className="sr-only">
+        <table className="w-full text-left">
+          <caption className="sr-only">
+            Daily GitHub contributions in the last year
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Contributions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.weeks
+              .flatMap((week) => week.days)
+              .map((day) => (
+                <tr key={day.date}>
+                  <td>{formatDate(day.date)}</td>
+                  <td>{day.count}</td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </div>
 
       {/* Tooltip */}
       {tooltip && (
