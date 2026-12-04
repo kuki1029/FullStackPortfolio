@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import PostList from '../components/PostList.astro'
+import { ExperienceDev } from '../components/homepageDev/ExperienceDev'
+import { ProjectDev } from '../components/homepageDev/ProjectDev'
+import { StatsDev } from '../components/homepageDev/StatsDev'
+import { CommitsDev } from '../components/homepageDev/CommitsDev'
+import { getPosts } from '../lib/blog'
+import { author } from '../lib/site'
+const posts = (await getPosts()).slice(0, 2)
+---
+<Base title="Kunal Varkekar | Software Engineer, AI & Physics" description={author.description}>
+  <div class="container mx-auto max-w-4xl bg-inherit px-6 pb-4 pt-8 sm:px-4">
+    <SiteHeader home />
+    <main id="main" tabindex="-1">
+    <h1 class="sr-only">Kunal Varkekar — Software Engineer</h1>
+    <StatsDev client:load />
+    <section id="about" class="pt-12">
+      <h2 class="pb-8 font-hand text-4xl text-[#EA9A4F]">About Me</h2>
+      <p class="px-4 font-geistmono text-[#D0D0D0] opacity-70 sm:w-3/4">
+        a self taught software engineer with a background in quantum physics
+        and ML. I specialize in unique solutions to unique problems. Also, a
+        CS masters in progress!
+      </p>
+    </section>
+    <ExperienceDev />
+    <ProjectDev />
+    <section class="pb-24" aria-labelledby="blog-heading">
+      <div class="mb-8 flex items-center justify-between gap-4">
+        <h2 id="blog-heading" class="font-hand text-4xl text-[#EA9A4F]">Blog</h2>
+        <a href="/blog/" class="quiet-link font-geistmono text-sm">All posts</a>
+      </div>
+      {posts.length ? <PostList posts={posts} headingLevel={3} /> : <p class="pl-4 font-geistmono text-white/60">Notes on engineering, AI, and physics. <a class="quiet-link" href="/blog/">Visit the blog</a>.</p>}
+    </section>
+    <CommitsDev client:visible />
+    </main>
+  </div>
+</Base>

@@ -48,7 +48,7 @@ const projects = [
 export const ProjectDev = () => {
   return (
     <div id="project" className="py-24 ">
-      <p className="pb-8 font-hand text-4xl text-[#EA9A4F]">Projects</p>
+      <h2 className="pb-8 font-hand text-4xl text-[#EA9A4F]">Projects</h2>
       <div className="pl-4 font-geistmono text-white">
         {projects.map((project) => (
           <article
@@ -58,7 +58,7 @@ export const ProjectDev = () => {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <a
-                  href={project.demo}
+                  href={project.demo || project.repo}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-medium text-white hover:underline"
@@ -84,7 +84,11 @@ export const ProjectDev = () => {
                   </span>
                 </p>
               </div>
-              <ProjectButtons repo={project.repo} demo={project.demo} />
+              <ProjectButtons
+                repo={project.repo}
+                demo={project.demo}
+                projectName={project.name}
+              />
             </div>
             <p className="mt-1 text-sm font-extralight opacity-70">
               {project.desc}

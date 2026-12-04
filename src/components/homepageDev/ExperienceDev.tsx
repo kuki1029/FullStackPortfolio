@@ -51,7 +51,7 @@ const experience = [
 export const ExperienceDev = () => {
   return (
     <div id="experience" className="pt-24">
-      <p className="pb-8 font-hand text-4xl text-[#EA9A4F]">Experience</p>
+      <h2 className="pb-8 font-hand text-4xl text-[#EA9A4F]">Experience</h2>
       {experience.map((job, i) => (
         <div
           key={i}

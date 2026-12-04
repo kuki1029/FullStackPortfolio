@@ -17,9 +17,18 @@ const navLinks = [
   }
 ]
 
-export const NavDev = () => {
+export const NavDev = ({ activePath = '/' }: { activePath?: string }) => {
   return (
-    <div className="flex flex-col font-geistmono text-white">
+    <nav
+      aria-label="Main navigation"
+      className="flex flex-col font-geistmono text-white"
+    >
+      <a
+        className="opacity-50 hover:opacity-100"
+        href={activePath.startsWith('/blog') ? '/' : '/blog/'}
+      >
+        {activePath.startsWith('/blog') ? 'Portfolio' : 'Blog'}
+      </a>
       {navLinks.map((nav) => (
         <a
           key={nav.name}
@@ -31,6 +40,6 @@ export const NavDev = () => {
           {nav.name}
         </a>
       ))}
-    </div>
+    </nav>
   )
 }

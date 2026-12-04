@@ -1,6 +1,6 @@
-import { Dialog, DialogPanel } from '@headlessui/react'
+import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
-import { Iprops } from './headerTypes'
+import type { Iprops } from './headerTypes'
 
 export const MobileHeader = ({
   mobileMenuOpen,
@@ -15,6 +15,7 @@ export const MobileHeader = ({
     >
       <div className="fixed inset-0 z-50" />
       <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+        <DialogTitle className="sr-only">Navigation</DialogTitle>
         <div className="flex items-center justify-between">
           <a
             href="#"

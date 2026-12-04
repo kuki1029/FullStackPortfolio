@@ -3,6 +3,7 @@ import teaClub from '../../assets/teaClub.png'
 const projects = [
   {
     name: 'Tea Society',
+    href: 'https://tea.imkunal.ca/',
     description:
       'Designed an unique and eye catching website to help the local Tea Society gain members and almost quadruple in size over a few months.',
     image: teaClub
@@ -31,17 +32,25 @@ export const ProjectCards = () => {
             key={project.name}
             className="group relative w-full overflow-hidden rounded-[3rem] text-center"
           >
-            <a href="http://www.google.com" target="_blank" rel="noreferrer">
+            <a
+              href={project.href}
+              target={project.href ? '_blank' : undefined}
+              rel="noreferrer"
+            >
               <img
                 className="mx-auto size-full rounded-3xl object-cover object-center transition delay-150 duration-700 group-hover:-translate-y-1 group-hover:scale-110"
-                src={project.image}
-                alt="avatar"
+                src={project.image.src}
+                alt={project.href ? `${project.name} website` : ''}
+                width={project.image.width}
+                height={project.image.height}
+                loading="lazy"
+                decoding="async"
               ></img>
             </a>
-            <button className="absolute left-0 top-0 m-6 rounded bg-[#f2e9e2]/10 p-2 text-4xl  text-[#f2e9e2] backdrop-blur transition duration-300 ease-in group-hover:bg-[#f2e9e2]/30">
+            <h3 className="absolute left-0 top-0 m-6 rounded bg-black/80 p-2 text-4xl text-[#f2e9e2] backdrop-blur transition duration-300 ease-in group-hover:bg-black/90">
               {project.name}
-            </button>
-            <p className="absolute left-2 top-20 m-6 text-left text-lg text-[#f2e9e2]">
+            </h3>
+            <p className="absolute left-2 top-20 m-6 rounded bg-black/80 p-2 text-left text-lg text-[#f2e9e2]">
               {project.description}
             </p>
           </div>

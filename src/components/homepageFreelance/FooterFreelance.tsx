@@ -9,9 +9,9 @@ export const FooterFreelance = () => {
           <p className="text-balance text-center text-5xl font-semibold tracking-tight text-[#f2e9e2] sm:text-7xl">
             I&apos;d love to chat!
           </p>
-          <button className="rounded-full bg-[#f2e9e2] px-16 text-4xl font-medium text-black">
+          <span className="rounded-full bg-[#f2e9e2] px-16 text-4xl font-medium text-black">
             Let&apos;s talk
-          </button>
+          </span>
         </a>
         <div className="mt-32 grid w-full justify-items-start  sm:grid-flow-col">
           <div>
@@ -19,10 +19,7 @@ export const FooterFreelance = () => {
               Kunal
             </p>
             <a href="mailto:pvarkeka@uwaterloo.ca">
-              <p
-                id="about"
-                className="text-balance text-left font-semibold tracking-tight text-[#f2e9e2] opacity-70 sm:ml-3 sm:text-base"
-              >
+              <p className="text-balance text-left font-semibold tracking-tight text-[#f2e9e2] opacity-70 sm:ml-3 sm:text-base">
                 Reach out! pvarkeka@uwaterloo.ca
               </p>
             </a>
@@ -44,7 +41,7 @@ export const FooterFreelance = () => {
             <a href="#about" className="mt-8 hover:-translate-y-1">
               About
             </a>
-            <a href="/dev" className="mt-8 hover:-translate-y-1">
+            <a href="/" className="mt-8 hover:-translate-y-1">
               Dev
             </a>
           </div>

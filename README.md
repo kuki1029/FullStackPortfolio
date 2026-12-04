@@ -3,7 +3,7 @@
 <img width="1920" height="1876" alt="image" src="https://github.com/user-attachments/assets/5d868b58-d202-4d56-835b-c401b9690462" />
 
 
-This is my personal full-stack portfolio built using modern web technologies like **Vite**, **React**, **Typescript**, and **Tailwind CSS**. It shows off my skills as a developer and links to my other projects.
+Personal portfolio and blog built with **Astro**, **React**, **TypeScript**, and **Tailwind CSS**. Astro generates static HTML; React islands keep the existing animations and live contribution data.
 
 ## Links
 
@@ -17,7 +17,7 @@ This is my personal full-stack portfolio built using modern web technologies lik
 
 Make sure you have the following installed:
 
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- [Node.js](https://nodejs.org/) (22.23.4 or newer; Docker uses Node 24)
 - npm (comes bundled with Node.js)
 
 ### Installation
@@ -25,8 +25,9 @@ Make sure you have the following installed:
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/your-username/your-repo-name.git
-   cd your-repo-name
+   git clone https://github.com/kuki1029/FullStackPortfolio.git
+   cd FullStackPortfolio
+   npm ci
    ```
 
 2. **Run development server:**
@@ -35,12 +36,16 @@ Make sure you have the following installed:
    npm run dev
    ```
 
-   The site will be available at http://localhost:5173.
+   Open the URL printed by Astro (normally http://localhost:4321). Local development shows draft articles and marks pages `noindex`.
 
 3. **Production Build:**
    ```bash
    npm run build
    ```
-   The production-ready files will be in the dist/ folder.
+   The production-ready static files are in `dist/`. `npm run preview` serves that build; drafts are intentionally absent.
+
+## Blog maintenance
+
+See [BLOG.md](BLOG.md) for adding articles, publishing, validation, and SEO/hosting maintenance.
 
 This project is licensed under the MIT License.
