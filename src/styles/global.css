@@ -65,7 +65,7 @@ body { margin: 0; background: #171717; color: #d0d0d0; }
 .article-body th { color: #eee; font-weight: 500; background: #222; }
 .article-body img { max-width: 100%; height: auto; border-radius: 4px; }
 .article-body hr { border-color: #383838; margin-block: 2.5rem; }
-.author-note { margin-top: 3rem; border-block: 1px solid #333; padding-block: 2rem; font-size: .875rem; line-height: 1.9; color: #aaa; }
+.author-note { margin-top: 3rem; border-top: 1px solid #333; padding-top: 2rem; font-size: .875rem; line-height: 1.9; color: #aaa; }
 .author-note p + p { margin-top: 1rem; }
 .author-note p:last-child { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .related-posts { margin-block: 2.5rem 4rem; }
