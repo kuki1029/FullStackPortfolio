@@ -28,7 +28,7 @@ export const FlipText = () => {
   return (
     <div className="relative h-[2.5em] w-auto text-nowrap font-geistmono text-white opacity-50">
       <span className="sr-only">Physicist, Chef, Engineer</span>
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         {show && (
           <motion.div
             aria-hidden="true"

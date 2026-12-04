@@ -16,7 +16,8 @@ interface Stat {
 }
 
 const staticStats: Stat[] = [
-  { label: 'countries explored', value: 7 },
+  // TODO: Add an easter egg to the countries explored stat.
+  { label: 'countries explored', value: 8 },
   { label: 'bugs created', value: '∞' },
   { label: 'coffees drank', value: '2,000+' }
 ]

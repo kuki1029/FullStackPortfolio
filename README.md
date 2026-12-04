@@ -7,8 +7,6 @@ Personal portfolio and blog built with **Astro**, **React**, **TypeScript**, and
 
 ## Links
 
-[Freelancer Portfolio](https://imkunal.ca/hireme)
-
 [Developer Portfolio](https://imkunal.ca)
 
 ## 🚀 Getting Started
