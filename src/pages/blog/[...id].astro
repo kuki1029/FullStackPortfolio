@@ -1,0 +1,62 @@
+---
+import { render, type CollectionEntry } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import SiteHeader from '../../components/SiteHeader.astro'
+import BlogFooter from '../../components/BlogFooter.astro'
+import { getPosts, postDate } from '../../lib/blog'
+import { author } from '../../lib/site'
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }))
+}
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props
+const { Content, headings } = await render(post)
+const sections = headings.filter((heading) => heading.depth === 2)
+const related = (await getPosts()).filter((entry) => entry.id !== post.id).slice(0, 2)
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+const schema = {
+  '@type': 'BlogPosting',
+  '@id': `${canonical}#article`,
+  mainEntityOfPage: canonical,
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.published.toISOString(),
+  ...(post.data.updated && { dateModified: post.data.updated.toISOString() }),
+  author: { '@type': 'Person', '@id': new URL('/#person', Astro.site).href, name: author.name, url: new URL('/#about', Astro.site).href },
+  image: new URL('/social-card.png', Astro.site).href,
+  inLanguage: 'en'
+}
+---
+<Base title={`${post.data.title} | ${author.name}`} description={post.data.description} noindex={post.data.draft} article={post.data} schema={schema}>
+  <div class="container mx-auto max-w-4xl px-6 pt-8 sm:px-4">
+    <SiteHeader />
+    <main id="main" tabindex="-1" class="article-main">
+      <a class="quiet-link back-link" href="/blog/">All posts</a>
+      <article>
+        <header class="article-header">
+          <h1>{post.data.title}</h1>
+          <p class="article-description">{post.data.description}</p>
+          <p class="article-byline"><a href="/#about">{author.name}</a><span aria-hidden="true">·</span><time datetime={post.data.published.toISOString()}>{postDate.format(post.data.published)}</time>{post.data.draft && <span class="draft-label">Draft</span>}</p>
+          {post.data.updated && <p class="article-updated">Updated <time datetime={post.data.updated.toISOString()}>{postDate.format(post.data.updated)}</time></p>}
+          {post.data.draft && <aside class="preview-note">Draft for review · This article is only available in local development and is not indexed or published.</aside>}
+        </header>
+        {sections.length > 0 && <details class="table-of-contents" open>
+          <summary>In this post</summary>
+          <nav aria-label="Table of contents"><ul>{sections.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul></nav>
+        </details>}
+        <div class="article-body"><Content /></div>
+        <footer class="author-note">
+          <p class="font-hand text-3xl text-[#EA9A4F]">Thanks for reading.</p>
+          <p>I’m <a href="/#about">Kunal</a>, a software engineer with a background in quantum physics and ML. I currently work on infrastructure around agentic workflows.</p>
+          <p><a href="/#experience">My experience</a><a href={author.links[0]} target="_blank" rel="noopener noreferrer">GitHub</a><a href={`mailto:${author.email}`}>Get in touch</a></p>
+        </footer>
+      </article>
+      {related.length > 0 && <aside class="related-posts" aria-labelledby="related-heading">
+        <h2 id="related-heading" class="font-hand text-3xl text-[#EA9A4F]">Keep reading</h2>
+        {related.map((entry) => <a href={`/blog/${entry.id}/`}>{entry.data.title}</a>)}
+      </aside>}
+    </main>
+    <BlogFooter />
+  </div>
+</Base>

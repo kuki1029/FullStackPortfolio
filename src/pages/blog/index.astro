@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro'
+import SiteHeader from '../../components/SiteHeader.astro'
+import PostList from '../../components/PostList.astro'
+import BlogFooter from '../../components/BlogFooter.astro'
+import { getPosts } from '../../lib/blog'
+const posts = await getPosts()
+---
+<Base title="Blog | Kunal Varkekar — Engineering, AI & Physics" description="Notes on building software, agent infrastructure, and experiments in physics. Engineering decisions, working examples, and lessons from Kunal Varkekar.">
+  <div class="container mx-auto max-w-4xl px-6 pt-8 sm:px-4">
+    <SiteHeader />
+    <main id="main" tabindex="-1" class="blog-main">
+      <h1 class="font-hand text-5xl text-[#EA9A4F]">Blog</h1>
+      <p class="blog-intro">My thoughts and learnings from work.</p>
+      {posts.some((post) => post.data.draft) && <aside class="preview-note">Local preview · Draft articles are visible here for review. They are excluded from production, RSS, and the sitemap.</aside>}
+      {posts.length > 0 ? <div class="blog-posts">
+        <PostList posts={posts} />
+      </div> : <div class="blog-empty"><h2>First notes are on their way.</h2><p>In the meantime, take a look at <a href="/#project">what I’m building</a>.</p></div>}
+    </main>
+    <BlogFooter />
+  </div>
+</Base>

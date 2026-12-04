@@ -9,9 +9,10 @@ function FreelancePage() {
       <BackgroundShader />
       <div className="bg-white">
         <Header />
-        {/* Actual Content */}
-        <MainScreen />
-        <AnimatedPopUp />
+        <main id="main" tabIndex={-1}>
+          <MainScreen />
+          <AnimatedPopUp />
+        </main>
       </div>
     </>
   )

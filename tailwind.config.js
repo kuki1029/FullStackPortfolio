@@ -1,12 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  content: ['./src/**/*.{astro,html,js,ts,jsx,tsx,md}'],
   theme: {
     extend: {
       fontFamily: {
         geistmono: [
-          'Geist Mono',
+          'Geist Mono Variable',
           'ui-monospace',
           'SFMono-Regular',
           'Menlo',

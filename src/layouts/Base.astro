@@ -1,0 +1,78 @@
+---
+import '@fontsource-variable/geist-mono'
+import '@fontsource/grape-nuts'
+import '../styles/global.css'
+import { author } from '../lib/site'
+
+interface Props {
+  title: string
+  description: string
+  noindex?: boolean
+  article?: { published: Date; updated?: Date }
+  schema?: Record<string, unknown>
+}
+
+const { title, description, noindex = false, article, schema } = Astro.props
+const excludeFromIndex = import.meta.env.DEV || noindex
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+const image = new URL('/social-card.png', Astro.site).href
+const person = {
+  '@type': 'Person',
+  '@id': new URL('/#person', Astro.site).href,
+  name: author.name,
+  url: new URL('/#about', Astro.site).href,
+  jobTitle: 'Software Engineer',
+  description: author.description,
+  sameAs: author.links
+}
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [person, {
+    '@type': 'WebSite',
+    '@id': new URL('/#website', Astro.site).href,
+    name: author.name,
+    url: Astro.site!.href,
+    author: { '@id': person['@id'] }
+  }, ...(schema ? [schema] : [])]
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171717" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={author.name} />
+    <meta name="robots" content={excludeFromIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/KV.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Kunal’s Blog" href="/rss.xml" />
+    <meta property="og:site_name" content={author.name} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kunal Varkekar — Engineering, AI & physics" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@kuki1243" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content="Kunal Varkekar — Engineering, AI & physics" />
+    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+    {article?.updated && <meta property="article:modified_time" content={article.updated.toISOString()} />}
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

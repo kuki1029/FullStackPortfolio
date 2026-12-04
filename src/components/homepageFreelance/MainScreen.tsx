@@ -20,7 +20,15 @@ export const MainScreen = () => {
         </h1>
       </div>
       <div className="mx-auto h-96 w-64 overflow-hidden rounded-3xl shadow-2xl">
-        <img className="rounded-3xl grayscale" alt="" src={img2} />
+        <img
+          className="rounded-3xl grayscale"
+          alt="Portrait of Kunal Varkekar"
+          src={img2.src}
+          width={img2.width}
+          height={img2.height}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
       <p className="mt-8 text-pretty text-center text-lg font-medium text-[#f2e9e2] sm:text-xl/8">
         I&apos;m a developer, designer and a physicist who understands how to
@@ -29,7 +37,7 @@ export const MainScreen = () => {
       </p>
       {/* Rounding needed for above image */}
       <section>
-        <svg width="10" height="10" viewBox="0 0 10 10">
+        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10">
           <clipPath id="squircleClip" clipPathUnits="objectBoundingBox">
             <path
               fill="red"

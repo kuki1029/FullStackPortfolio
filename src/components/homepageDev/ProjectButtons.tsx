@@ -1,20 +1,24 @@
 export const ProjectButtons = ({
   demo,
-  repo
+  repo,
+  projectName
 }: {
   demo: string
   repo: string
+  projectName: string
 }) => {
   return (
     <div className="mr-4 flex items-center gap-2 opacity-70 group-hover:opacity-100">
       {demo && (
         <a
+          aria-label={`View ${projectName} demo`}
           href={demo}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1"
+          className="flex min-h-6 min-w-6 items-center gap-1"
         >
           <svg
+            aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             width="20"
             height="20"
@@ -33,12 +37,14 @@ export const ProjectButtons = ({
         </a>
       )}
       <a
+        aria-label={`View ${projectName} source code on GitHub`}
         href={repo}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-1"
+        className="flex min-h-6 min-w-6 items-center gap-1"
       >
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           width="20"
           height="20"

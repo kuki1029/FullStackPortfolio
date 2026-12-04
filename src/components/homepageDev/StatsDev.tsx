@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
 const BIRTHDAY = new Date('2002-05-15T00:00:00')
 
@@ -22,11 +22,13 @@ const staticStats: Stat[] = [
 ]
 
 export const StatsDev = () => {
-  const [daysOnEarth, setDaysOnEarth] = useState(calculateDaysOnEarth)
+  const reduceMotion = useReducedMotion()
+  const [daysOnEarth, setDaysOnEarth] = useState<number | null>(null)
   const [contributions, setContributions] = useState<number | null>(null)
 
   // Live tick for days on earth
   useEffect(() => {
+    setDaysOnEarth(calculateDaysOnEarth())
     const timer = setInterval(() => {
       setDaysOnEarth(calculateDaysOnEarth())
     }, 60_000)
@@ -38,10 +40,9 @@ export const StatsDev = () => {
     fetch('https://github-contributions-api.jogruber.de/v4/kuki1029')
       .then((r) => r.json())
       .then((data) => {
-        const total = Object.values(data.total as Record<string, number>).reduce(
-          (sum: number, n: number) => sum + n,
-          0
-        )
+        const total = Object.values(
+          data.total as Record<string, number>
+        ).reduce((sum: number, n: number) => sum + n, 0)
         setContributions(total)
       })
       .catch(() => setContributions(1948))
@@ -53,7 +54,11 @@ export const StatsDev = () => {
       value: contributions?.toLocaleString() ?? null,
       loading: contributions === null
     },
-    { label: 'days on earth', value: daysOnEarth.toLocaleString() },
+    {
+      label: 'days on earth',
+      value: daysOnEarth?.toLocaleString() ?? null,
+      loading: daysOnEarth === null
+    },
     ...staticStats
   ]
 
@@ -62,7 +67,7 @@ export const StatsDev = () => {
       {stats.map((stat, i) => (
         <motion.div
           key={stat.label}
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 1, y: reduceMotion ? 0 : 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: i * 0.1 }}
@@ -74,7 +79,7 @@ export const StatsDev = () => {
               {stat.value}
             </p>
           )}
-          <p className="font-geistmono text-xs text-[#D0D0D0] opacity-50">
+          <p className="font-geistmono text-xs text-[#D0D0D0] opacity-60">
             {stat.label}
           </p>
         </motion.div>

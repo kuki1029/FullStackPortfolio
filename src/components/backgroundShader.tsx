@@ -1,4 +1,5 @@
 import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/react'
+import { useReducedMotion } from 'framer-motion'
 
 const shader = 1
 let url = ''
@@ -21,16 +22,24 @@ if (shader === 1) {
 }
 
 export const BackgroundShader = () => {
+  const reduceMotion = useReducedMotion()
   return (
-    <ShaderGradientCanvas
-      pointerEvents="none"
-      style={{
-        position: 'absolute',
-        top: 0,
-        height: '300vh'
-      }}
-    >
-      <ShaderGradient control="query" urlString={url} />
-    </ShaderGradientCanvas>
+    <div aria-hidden="true">
+      <ShaderGradientCanvas
+        pointerEvents="none"
+        style={{
+          position: 'absolute',
+          top: 0,
+          height: '300vh'
+        }}
+      >
+        <ShaderGradient
+          control="query"
+          urlString={
+            reduceMotion ? url.replace('animate=on', 'animate=off') : url
+          }
+        />
+      </ShaderGradientCanvas>
+    </div>
   )
 }

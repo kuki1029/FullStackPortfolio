@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { postDate } from '../lib/blog'
+interface Props { posts: CollectionEntry<'blog'>[]; headingLevel?: 2 | 3 }
+const { posts, headingLevel = 2 } = Astro.props
+const Heading = headingLevel === 3 ? 'h3' : 'h2'
+---
+<div class="post-list">
+  {posts.map((post) => (
+    <article>
+      <a class="post-row" href={`/blog/${post.id}/`} aria-labelledby={`post-${post.id}`}>
+        <div class="post-date">
+          <time datetime={post.data.published.toISOString()}>{postDate.format(post.data.published)}</time>
+          {post.data.draft && <span class="draft-label">Draft</span>}
+        </div>
+        <div>
+          <Heading id={`post-${post.id}`} class="post-title">{post.data.title}</Heading>
+          <p class="post-description">{post.data.description}</p>
+        </div>
+      </a>
+    </article>
+  ))}
+</div>

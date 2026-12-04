@@ -1,0 +1,11 @@
+---
+import { author } from '../lib/site'
+---
+<footer class="blog-footer">
+  <p>{author.name}</p>
+  <nav aria-label="Footer">
+    <a href="/">Portfolio</a>
+    <a href="/rss.xml">RSS</a>
+    <a href={`mailto:${author.email}`}>Say hello</a>
+  </nav>
+</footer>

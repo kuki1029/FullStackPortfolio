@@ -98,94 +98,136 @@ export const CommitGrid = ({ data }: Props) => {
 
   return (
     <div ref={containerRef} className="relative">
-      <div className="pb-2">
-        {/* Month labels */}
-        <div className="flex" style={{ paddingLeft: labelWidth }}>
-          {monthLabels.map(({ label, colIndex }) => (
-            <span
-              key={`${label}-${colIndex}`}
-              className="font-geistmono text-[10px] text-[#D0D0D0] opacity-50"
-              style={{
-                position: 'absolute',
-                left: labelWidth + colIndex * step
-              }}
-            >
-              {label}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-4 flex gap-[3px]">
-          {/* Day labels */}
-          <div
-            className="flex shrink-0 flex-col gap-[3px]"
-            style={{ width: labelWidth }}
-          >
-            {DAY_LABELS.map((label, i) => (
+      <div
+        className="pb-2"
+        role="img"
+        aria-label={`GitHub contribution activity: ${data.totalContributions.toLocaleString()} contributions in the last year. Daily totals are available in the table below.`}
+      >
+        <div aria-hidden="true">
+          {/* Month labels */}
+          <div className="flex" style={{ paddingLeft: labelWidth }}>
+            {monthLabels.map(({ label, colIndex }) => (
               <span
-                key={i}
-                className="flex items-center font-geistmono text-[10px] text-[#D0D0D0] opacity-50"
-                style={{ height: cellSize }}
+                key={`${label}-${colIndex}`}
+                className="font-geistmono text-[10px] text-[#D0D0D0] opacity-60"
+                style={{
+                  position: 'absolute',
+                  left: labelWidth + colIndex * step
+                }}
               >
                 {label}
               </span>
             ))}
           </div>
 
-          {/* Grid columns */}
-          {columns.map((col, colIdx) => (
-            <div key={colIdx} className="flex flex-col gap-[3px]">
-              {col.map((day, rowIdx) => {
-                if (!day) {
+          <div className="mt-4 flex gap-[3px]">
+            {/* Day labels */}
+            <div
+              className="flex shrink-0 flex-col gap-[3px]"
+              style={{ width: labelWidth }}
+            >
+              {DAY_LABELS.map((label, i) => (
+                <span
+                  key={i}
+                  className="flex items-center font-geistmono text-[10px] text-[#D0D0D0] opacity-60"
+                  style={{ height: cellSize }}
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
+
+            {/* Grid columns */}
+            {columns.map((col, colIdx) => (
+              <div key={colIdx} className="flex flex-col gap-[3px]">
+                {col.map((day, rowIdx) => {
+                  if (!day) {
+                    return (
+                      <div
+                        key={rowIdx}
+                        style={{ width: cellSize, height: cellSize }}
+                      />
+                    )
+                  }
+
+                  const intensity = normalizeCount(day.count, data.maxCount)
+                  const bgColor = getBlackbodyColor(intensity)
+
                   return (
                     <div
                       key={rowIdx}
-                      style={{ width: cellSize, height: cellSize }}
+                      className="cursor-default rounded-sm"
+                      style={{
+                        width: cellSize,
+                        height: cellSize,
+                        backgroundColor: bgColor
+                      }}
+                      onMouseEnter={(e) => handleMouseEnter(day, e)}
+                      onMouseLeave={() => setTooltip(null)}
                     />
                   )
-                }
+                })}
+              </div>
+            ))}
+          </div>
 
-                const intensity = normalizeCount(day.count, data.maxCount)
-                const bgColor = getBlackbodyColor(intensity)
-
-                return (
-                  <div
-                    key={rowIdx}
-                    className="cursor-default rounded-sm"
-                    style={{
-                      width: cellSize,
-                      height: cellSize,
-                      backgroundColor: bgColor
-                    }}
-                    onMouseEnter={(e) => handleMouseEnter(day, e)}
-                    onMouseLeave={() => setTooltip(null)}
-                  />
-                )
-              })}
-            </div>
-          ))}
-        </div>
-
-        {/* Legend */}
-        <div className="mt-3 flex items-center justify-end gap-[5px] font-geistmono text-[10px] text-[#D0D0D0] opacity-50">
-          <span className="mr-1">Less</span>
-          {[0, 0.2, 0.4, 0.7, 1].map((intensity) => (
-            <div
-              key={intensity}
-              className="rounded-sm"
-              style={{
-                width: cellSize,
-                height: cellSize,
-                backgroundColor:
-                  intensity === 0 ? 'transparent' : getBlackbodyColor(intensity),
-                border:
-                  intensity === 0 ? '1px solid rgba(208, 208, 208, 0.2)' : 'none'
-              }}
-            />
-          ))}
-          <span className="ml-1">More</span>
+          {/* Legend */}
+          <div className="mt-3 flex items-center justify-end gap-[5px] font-geistmono text-[10px] text-[#D0D0D0] opacity-60">
+            <span className="mr-1">Less</span>
+            {[0, 0.2, 0.4, 0.7, 1].map((intensity) => (
+              <div
+                key={intensity}
+                className="rounded-sm"
+                style={{
+                  width: cellSize,
+                  height: cellSize,
+                  backgroundColor:
+                    intensity === 0
+                      ? 'transparent'
+                      : getBlackbodyColor(intensity),
+                  border:
+                    intensity === 0
+                      ? '1px solid rgba(208, 208, 208, 0.2)'
+                      : 'none'
+                }}
+              />
+            ))}
+            <span className="ml-1">More</span>
+          </div>
         </div>
       </div>
+
+      <details className="mt-4 font-geistmono text-xs text-[#D0D0D0]">
+        <summary className="cursor-pointer">View daily contributions</summary>
+        <div
+          className="mt-3 max-h-64 overflow-auto"
+          tabIndex={0}
+          role="region"
+          aria-label="Daily contribution totals"
+        >
+          <table className="w-full text-left">
+            <caption className="sr-only">
+              Daily GitHub contributions in the last year
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Contributions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.weeks
+                .flatMap((week) => week.days)
+                .map((day) => (
+                  <tr key={day.date}>
+                    <td>{formatDate(day.date)}</td>
+                    <td>{day.count}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
 
       {/* Tooltip */}
       {tooltip && (
@@ -198,7 +240,6 @@ export const CommitGrid = ({ data }: Props) => {
             : `${tooltip.count} contribution${tooltip.count === 1 ? '' : 's'} on ${formatDate(tooltip.date)}.`}
         </div>
       )}
-
     </div>
   )
 }

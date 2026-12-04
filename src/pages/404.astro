@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+---
+<Base title="Page not found | Kunal Varkekar" description="This page could not be found. Explore Kunal’s portfolio or blog." noindex>
+  <div class="container mx-auto max-w-4xl px-6 pt-8 sm:px-4">
+    <SiteHeader />
+    <main id="main" tabindex="-1" class="blog-main">
+      <p class="eyebrow">404</p>
+      <h1 class="font-hand text-5xl text-[#EA9A4F]">A wrong turn.</h1>
+      <p class="blog-intro">This page doesn’t exist.</p>
+      <p class="blog-subtitle"><a class="quiet-link" href="/">Back to my portfolio</a> or <a class="quiet-link" href="/blog/">read the blog</a>.</p>
+    </main>
+  </div>
+</Base>
