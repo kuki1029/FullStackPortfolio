@@ -6,7 +6,7 @@ const { home = false } = Astro.props
 <header class="flex justify-between" id="header">
   <div>
     <a href="/" class="font-geistmono text-2xl font-bold text-white" aria-label="Kunal — home">Kunal</a>
-    {home ? <FlipText client:load /> : <p class="mt-1 font-geistmono text-sm text-white/50">Engineering notes</p>}
+    {home ? <FlipText client:idle /> : <p class="mt-1 font-geistmono text-sm text-white/50">Engineering notes</p>}
   </div>
   <NavDev activePath={Astro.url.pathname} />
 </header>

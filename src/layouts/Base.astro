@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/geist-mono'
 import '@fontsource/grape-nuts'
+import geistMono from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url'
 import '../styles/global.css'
 import { author } from '../lib/site'
 
@@ -48,6 +49,7 @@ const structuredData = {
     <meta name="robots" content={excludeFromIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/KV.png" />
+    <link rel="preload" href={geistMono} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Kunal’s Blog" href="/rss.xml" />
     <meta property="og:site_name" content={author.name} />

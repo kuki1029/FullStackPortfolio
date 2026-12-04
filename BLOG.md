@@ -28,5 +28,6 @@ Article text. Use ## headings for the automatic table of contents.
 - Shared SEO/social/schema: `src/layouts/Base.astro`; article schema: `src/pages/blog/[...id].astro`; social image: `public/social-card.png`.
 - Sitemap, RSS, and optional `/llms.txt` update at build time; drafts/future posts are excluded. Preserve `getPosts(false)` for discovery feeds.
 - Keep `nginx.conf` for static routes and real 404s. The existing main-branch workflow builds/pushes the Docker image.
+- Keep reading pages free of client islands, defer nonessential animations, and preserve gzip plus immutable asset caching. The retired `/hireme` URL redirects home through Nginx.
 - After launch, verify Search Console/Bing and submit `/sitemap-index.xml`. Write original, sourced articles; metadata cannot guarantee rankings or AI citations.
 - Tests check HTML landmarks/headings, accessible names, duplicate IDs, structural axe rules, social previews, and publishing/indexing rules. Browser QA is still needed for contrast, keyboard interactions, and mobile layouts; automated checks are not a full WCAG audit.

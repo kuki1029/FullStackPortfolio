@@ -74,7 +74,6 @@ describe('production publishing and discovery', () => {
     for (const path of [
       'index.html',
       'blog/index.html',
-      'hireme/index.html',
       '404.html',
       `${slug}index.html`
     ]) {
@@ -138,7 +137,6 @@ describe('production publishing and discovery', () => {
     for (const path of [
       'index.html',
       'blog/index.html',
-      'hireme/index.html',
       '404.html',
       `${slug}index.html`
     ]) {
@@ -179,6 +177,14 @@ describe('production publishing and discovery', () => {
     expect(article.querySelector('.article-body')?.textContent).toContain(
       'The article content is present before JavaScript runs.'
     )
+  })
+
+  it('keeps reading pages free of hydration and excludes the retired freelance site', () => {
+    for (const path of ['blog/index.html', `${slug}index.html`]) {
+      expect(page(path).querySelectorAll('astro-island, script[src]')).toHaveLength(0)
+    }
+    expect(existsSync(join(output, 'hireme/index.html'))).toBe(false)
+    expect(readFileSync(join(output, 'sitemap-0.xml'), 'utf8')).not.toContain('/hireme')
   })
 
   it('gives published articles their own canonical, social metadata, and author identity', () => {
