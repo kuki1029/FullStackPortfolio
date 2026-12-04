@@ -37,8 +37,8 @@ body { margin: 0; background: #171717; color: #d0d0d0; }
 .article-main { max-width: 44rem; margin-inline: auto; padding-top: 4rem; }
 .back-link { display: inline-block; font-size: .8125rem; margin-bottom: 2rem; }
 .article-header h1 { margin-top: 1.5rem; font-size: clamp(1.75rem, 4.5vw, 2.35rem); color: #f5f5f5; font-weight: 600; letter-spacing: -.045em; line-height: 1.4; text-wrap: balance; }
-.article-description { margin-top: 1.25rem; color: #aaa; line-height: 1.9; font-size: 1rem; }
-.article-byline { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; font-size: .75rem; color: #999; }
+.article-description { margin-top: .5rem; color: #aaa; line-height: 1.6; font-size: .75rem; }
+.article-byline { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .75rem; font-size: .75rem; color: #999; }
 .article-byline a { color: #ddd; text-underline-offset: 4px; }
 .article-byline a:hover { text-decoration: underline; }
 .article-updated { margin-top: .75rem; color: #999; font-size: .75rem; }
