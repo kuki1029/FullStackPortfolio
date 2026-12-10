@@ -1,3 +1,5 @@
+export const analyticsId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || 'G-Z3Y23BZ69T'
+
 export const author = {
   name: 'Kunal Varkekar',
   email: 'pvarkeka@uwaterloo.ca',

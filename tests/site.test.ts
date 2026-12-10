@@ -28,6 +28,7 @@ beforeAll(() => {
   const buildEnv: NodeJS.ProcessEnv = {
     ...process.env,
     NODE_ENV: 'production',
+    PUBLIC_GA_MEASUREMENT_ID: 'G-TEST123456',
     ASTRO_TELEMETRY_DISABLED: '1'
   }
   // Vitest mirrors import.meta.env into process.env; do not leak its dev flags into the build.
@@ -74,6 +75,7 @@ describe('production publishing and discovery', () => {
     for (const path of [
       'index.html',
       'blog/index.html',
+      'privacy/index.html',
       '404.html',
       `${slug}index.html`
     ]) {
@@ -137,6 +139,7 @@ describe('production publishing and discovery', () => {
     for (const path of [
       'index.html',
       'blog/index.html',
+      'privacy/index.html',
       '404.html',
       `${slug}index.html`
     ]) {
@@ -181,7 +184,7 @@ describe('production publishing and discovery', () => {
 
   it('keeps reading pages free of hydration and excludes the retired freelance site', () => {
     for (const path of ['blog/index.html', `${slug}index.html`]) {
-      expect(page(path).querySelectorAll('astro-island, script[src]')).toHaveLength(0)
+      expect(page(path).querySelectorAll('astro-island')).toHaveLength(0)
     }
     expect(existsSync(join(output, 'hireme/index.html'))).toBe(false)
     expect(readFileSync(join(output, 'sitemap-0.xml'), 'utf8')).not.toContain('/hireme')

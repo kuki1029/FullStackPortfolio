@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import BlogFooter from '../components/BlogFooter.astro'
+import { author } from '../lib/site'
+---
+<Base title="Privacy | Kunal Varkekar" description="How this portfolio uses optional Google Analytics to understand visits and improve its articles.">
+  <div class="container mx-auto max-w-4xl px-6 pt-8 sm:px-4">
+    <SiteHeader />
+    <main id="main" tabindex="-1" class="article-main">
+      <h1 class="font-hand text-5xl text-[#EA9A4F]">Privacy</h1>
+      <div class="article-body">
+        <p>This portfolio is maintained by Kunal Varkekar. Updated December 10, 2026.</p>
+        <h2>Optional analytics</h2>
+        <p>If you allow analytics, Google Analytics 4 uses cookies to measure page visits, traffic sources, approximate location, browser and device information, reading engagement, and clicks on contact links. An engaged article read means at least 30 seconds with the tab visible and reaching 75% of the article.</p>
+        <p>These reports help me improve the site and understand which articles lead people to explore my work. Advertising personalization and Google signals are disabled. Names, email addresses, and message contents are not included in custom analytics events.</p>
+        <p>Google processes analytics data under its <a href="https://policies.google.com/privacy">privacy policy</a>. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
+        <h2>Your choice</h2>
+        <p>The Google Analytics tag loads only after you allow analytics. You can decline it or change your choice using “Analytics preferences” at the bottom of the page. Your preference is saved in this browser. Turning analytics off stops further collection and removes this site's Google Analytics cookies.</p>
+        <p>Standard hosting logs may contain request details such as IP address, time, URL, and user agent for delivering and maintaining the site. Search Console provides aggregate reports about Google Search visibility.</p>
+        <p>Questions? <a href={`mailto:${author.email}`}>Contact Kunal</a>.</p>
+      </div>
+    </main>
+    <BlogFooter />
+  </div>
+</Base>
