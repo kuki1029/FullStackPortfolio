@@ -3,7 +3,8 @@ import '@fontsource-variable/geist-mono'
 import '@fontsource/grape-nuts'
 import geistMono from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url'
 import '../styles/global.css'
-import { author } from '../lib/site'
+import { analyticsId, author } from '../lib/site'
+import Analytics from '../components/Analytics.astro'
 
 interface Props {
   title: string
@@ -76,5 +77,6 @@ const structuredData = {
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    {!excludeFromIndex && analyticsId && <Analytics />}
   </body>
 </html>
