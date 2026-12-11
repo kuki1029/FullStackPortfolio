@@ -6,44 +6,50 @@ const projects = [
     desc: 'Multi-agent coding harness for Claude Code. Discovery, Plan, Build, Evaluate, Review.',
     demo: '',
     repo: 'https://github.com/kuki1029/tom',
-    status: true
-  },
-  {
-    name: 'AI Physicists',
-    desc: 'My first attempt at building an AI agent in the cloud. Makes use of RAG, and has memory.',
-    demo: 'https://physbot.imkunal.ca/',
-    repo: 'https://github.com/kuki1029/physicsAgents',
-    status: true
-  },
-  {
-    name: 'Tea Society',
-    desc: 'A showcase website for one of the best clubs in Waterloo. Displaying its aesthetic in the purest possible form. ',
-    demo: 'https://tea.imkunal.ca/',
-    repo: 'https://github.com/kuki1029/TeaClubWebsite',
-    status: true
+    completed: '2026-04'
   },
   {
     name: 'Quantum Exhibit',
     desc: 'An elegant physics display of natural phenomenan to help people better understand the world around us. ',
     demo: 'https://physics.imkunal.ca/',
     repo: 'https://github.com/kuki1029/QuantumExhibit',
-    status: true
+    completed: '2025-11'
   },
   {
     name: 'Rubiks Cube',
     desc: 'A fully interactive Rubiks cube simulation built in Java using the Processing library.',
     demo: '',
     repo: 'https://github.com/kuki1029/Rubiks-Cube',
-    status: true
+    completed: '2021-08'
   },
   {
-    name: 'TODO App',
-    desc: 'A full stack todo application built with Golang as the primary framework. This is here because it was my first attempt at building a web app and started my journey into becoming an engineer. This project, albeit simple, is my most valuable one.',
+    name: 'AI Physicists',
+    desc: 'My first attempt at building an AI agent in the cloud. Makes use of RAG, and has memory.',
     demo: '',
-    repo: 'https://github.com/kuki1029/TODO_App',
-    status: true
+    repo: 'https://github.com/kuki1029/physicsAgents',
+    completed: '2025-08'
+  },
+  {
+    name: 'Tea Society',
+    desc: 'A showcase website for one of the best clubs in Waterloo. Displaying its aesthetic in the purest possible form. ',
+    demo: 'https://tea.imkunal.ca/',
+    repo: 'https://github.com/kuki1029/TeaClubWebsite',
+    completed: '2025-07'
+  },
+  {
+    name: 'Agent Pages',
+    desc: 'An open protocol and runtime for pages published by AI agents. Sandboxed rendering, shared state, viewer identity, and files through MCP.',
+    demo: '',
+    repo: 'https://github.com/agentpages/agentpages',
+    completed: null
   }
 ]
+
+const projectDate = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC'
+})
 
 export const ProjectDev = () => {
   return (
@@ -55,8 +61,8 @@ export const ProjectDev = () => {
             key={project.name}
             className="group rounded pb-4 transition-all hover:bg-[#2E2E2E]/50"
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                 <a
                   href={project.demo || project.repo}
                   target="_blank"
@@ -66,9 +72,12 @@ export const ProjectDev = () => {
                   {project.name}
                 </a>
                 <p
-                  className={`flex items-center gap-1 ${project.status ? 'text-green-500' : 'text-[#EA9A4F]'}`}
+                  className="flex items-center gap-2 text-xs text-[#aaa]"
                 >
-                  <span className="shrink-0">
+                  <span
+                    aria-hidden="true"
+                    className={`shrink-0 ${project.completed ? 'text-green-500' : 'text-[#EA9A4F]'}`}
+                  >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="8"
@@ -78,10 +87,15 @@ export const ProjectDev = () => {
                     >
                       <path d="M232,128A104,104,0,1,1,128,24,104.13,104.13,0,0,1,232,128Z"></path>
                     </svg>
-                  </span>{' '}
-                  <span className="w-0 overflow-hidden text-xs transition-[width] duration-500 ease-in-out group-hover:w-full">
-                    {project.status ? 'complete' : 'wip'}
                   </span>
+                  {project.completed ? (
+                    <>
+                      <span className="sr-only">Completed</span>
+                      <time dateTime={project.completed}>
+                        {projectDate.format(new Date(`${project.completed}-01T00:00:00Z`))}
+                      </time>
+                    </>
+                  ) : 'In progress'}
                 </p>
               </div>
               <ProjectButtons
