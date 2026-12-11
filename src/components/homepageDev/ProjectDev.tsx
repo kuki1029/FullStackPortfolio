@@ -2,6 +2,13 @@ import { ProjectButtons } from './ProjectButtons'
 
 const projects = [
   {
+    name: 'Agent Pages',
+    desc: 'An open protocol and runtime for pages published by AI agents. Sandboxed rendering, shared state, viewer identity, and files through MCP.',
+    demo: '',
+    repo: 'https://github.com/agentpages/agentpages',
+    completed: null
+  },
+  {
     name: 'Tom',
     desc: 'Multi-agent coding harness for Claude Code. Discovery, Plan, Build, Evaluate, Review.',
     demo: '',
@@ -35,13 +42,6 @@ const projects = [
     demo: 'https://tea.imkunal.ca/',
     repo: 'https://github.com/kuki1029/TeaClubWebsite',
     completed: '2025-07'
-  },
-  {
-    name: 'Agent Pages',
-    desc: 'An open protocol and runtime for pages published by AI agents. Sandboxed rendering, shared state, viewer identity, and files through MCP.',
-    demo: '',
-    repo: 'https://github.com/agentpages/agentpages',
-    completed: null
   }
 ]
 
